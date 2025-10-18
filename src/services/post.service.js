@@ -3,7 +3,7 @@ import { ApiError } from '../utils/ApiError.js';
 
 export const getPostById = async (id) => {
   const [rows] = await pool.query(
-  `SELECT 
+    `SELECT 
      p.id, 
      p.title, 
      p.content, 
@@ -13,8 +13,8 @@ export const getPostById = async (id) => {
    FROM posts p
    JOIN users u ON p.authorId = u.id
    WHERE p.id = ?`,
-  [id]
-);
+    [id]
+  );
 
   if (!rows[0]) {
     throw new ApiError(404, 'Post not found');
@@ -38,18 +38,15 @@ export const getAllPosts = async () => {
 };
 
 
-export const createPost = async (postData) => {
-  const { title, content, authorId } = postData;
-
+export const createPost = async (postData, authorId) => {
+  const { title, content } = postData;
   try {
     const [result] = await pool.query(
       'INSERT INTO posts (title, content, authorId) VALUES (?, ?, ?)',
       [title, content, authorId]
     );
-
-    const newPostId = result.insertId;
-    return await getPostById(newPostId);
-
+    const newPost = await getPostById(result.insertId);
+    return newPost;
   } catch (error) {
     if (error.code === 'ER_NO_REFERENCED_ROW_2') {
       throw new ApiError(400, 'Invalid author ID. User does not exist.');

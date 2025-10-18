@@ -11,10 +11,6 @@ export const validatePost = [
         .notEmpty()
         .withMessage('Content is required.'),
 
-    body('authorId')
-        .isInt({ min: 1 })
-        .withMessage('A valid author ID is required.'),
-
     (req, res, next) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
@@ -25,23 +21,19 @@ export const validatePost = [
 ];
 
 export const validateComment = [
-  body('text')
-    .trim()
-    .notEmpty()
-    .withMessage('Comment text is required.'),
+    body('text')
+        .trim()
+        .notEmpty()
+        .withMessage('Comment text is required.'),
 
-  body('authorId')
-    .isInt({ min: 1 })
-    .withMessage('A valid author ID is required.'),
-
-  (req, res, next) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      const messages = errors.array().map(err => err.msg);
-      return next(new ApiError(400, messages.join(', ')));
+    (req, res, next) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            const messages = errors.array().map(err => err.msg);
+            return next(new ApiError(400, messages.join(', ')));
+        }
+        next();
     }
-    next();
-  }
 ];
 
 export const validateRegistration = [
@@ -49,7 +41,7 @@ export const validateRegistration = [
         .trim()
         .notEmpty()
         .withMessage('Username is required.'),
-    
+
     body('email')
         .isEmail()
         .withMessage('A valid email is required.'),
@@ -57,7 +49,7 @@ export const validateRegistration = [
     body('password')
         .isLength({ min: 6 })
         .withMessage('Password must be at least 6 characters long.'),
-    
+
     // This part remains the same for all validators
     (req, res, next) => {
         const errors = validationResult(req);
