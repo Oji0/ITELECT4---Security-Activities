@@ -7,7 +7,6 @@ import { authMiddleware } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
-router.post('/', validatePost, postController.createPost);
 router.put('/:id', validatePost, postController.updatePost);
 router.patch('/:id', postController.patchPost);
 

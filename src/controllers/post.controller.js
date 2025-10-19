@@ -1,14 +1,17 @@
 import * as postService from '../services/post.service.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { ApiError } from '../utils/ApiError.js';
 
 export const createPost = asyncHandler(async (req, res) => {
-    // The authorId now comes from the authenticated user attached by the middleware
-    const authorId = req.user.id;
-    const postData = req.body;
+  if (!req.user) {
+    throw new ApiError(401, "User not authenticated");
+  }
+  const authorId = req.user.id;
+  const postData = req.body;
 
-    const newPost = await postService.createPost(postData, authorId); // Pass authorId separately
-    res.status(201).json(new ApiResponse(201, newPost, "Post created successfully"));
+  const newPost = await postService.createPost(postData, authorId);
+  res.status(201).json(new ApiResponse(201, newPost, "Post created successfully"));
 });
 
 export const getAllPosts = asyncHandler(async (req, res) => {

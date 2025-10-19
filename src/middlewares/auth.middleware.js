@@ -19,6 +19,8 @@ export const authMiddleware = asyncHandler(async (req, res, next) => {
             // We fetch from DB to ensure the user still exists
             req.user = await getUserById(decoded.id);
 
+            console.log('Authenticated user:', req.user);
+
             next(); // Move to the next middleware or controller
         } catch (error) {
             throw new ApiError(401, "Not authorized, token failed");
