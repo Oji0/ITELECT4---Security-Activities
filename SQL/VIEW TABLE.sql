@@ -1,1 +1,3 @@
-SELECT * FROM comments;
+USE blogdatabase;
+
+SELECT * FROM photos;
