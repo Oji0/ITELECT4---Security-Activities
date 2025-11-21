@@ -10,18 +10,23 @@ import photoRoutes from './src/routes/photo.routes.js';
 
 import { testConnection } from './src/config/db.js';
 import { errorHandler } from './src/middlewares/errorHandler.middleware.js';
+import swaggerUi from 'swagger-ui-express';
+import swaggerSpec from './src/utils/swagger.js';
 
 const app = express();
 const port = 3000;
 
 app.use(express.json());
 
-app.use('/api/auth', authRoutes);
-app.use('/api/posts', postRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/comments', commentRoutes);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/posts', postRoutes);
+app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/comments', commentRoutes);
+app.use('/api/v1/photos', photoRoutes);
+
 app.use('/uploads', express.static('uploads'));
-app.use('/api/photos', photoRoutes);
 app.use(errorHandler);
 
 app.listen(port, () => {
