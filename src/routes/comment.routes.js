@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import * as commentController from '../controllers/comment.controller.js';
+import { authMiddleware } from '../middlewares/auth.middleware.js';
 import { validateComment } from '../middlewares/validator.middleware.js';
 
 const router = Router();
+router.use(authMiddleware);
 
 router.get('/', commentController.getAllComments);
 

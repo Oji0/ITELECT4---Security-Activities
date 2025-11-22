@@ -7,6 +7,8 @@ import { authMiddleware } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
+router.use(authMiddleware);
+
 /**
  * @openapi
  * /posts/{id}:
